@@ -1,0 +1,37 @@
+Set 02 – Complexity Analysis and Data Structure Rationale
+ Task 1 – Linear Search and Binary Search
+Linear Search checks each transaction one by one, while Binary Search repeatedly divides the sorted data into halves. Binary Search is faster for large datasets.
+
+- Linear Search: Best O(1), Average/Worst O(n)
+- Binary Search: Best O(1), Average/Worst O(log n)
+- Space Complexity: O(1) for both
+
+ Task 2 – Insertion Sort and Merge Sort
+Insertion Sort arranges transactions by inserting each record into its correct position. Merge Sort divides the data into smaller parts and merges them in sorted order. Merge Sort is faster for large datasets. Both sorting methods are stable.
+
+- Insertion Sort: Best O(n), Average/Worst O(n²)
+- Merge Sort: O(n log n)
+- Space Complexity: Insertion Sort O(n) in our implementation, Merge Sort O(n)
+
+ Task 3 – Duplicate Transaction Detection
+A Dictionary is used to group transactions based on account ID, amount, and merchant. Their timestamps are compared to identify duplicate postings within 60 seconds.
+
+- Average Time Complexity: O(n)
+- Worst Time Complexity: O(n²)
+- Space Complexity: O(n)
+
+ Task 4 – Stack and Queue
+Queue is used for manual review because it follows First In, First Out (FIFO). Stack is used to reverse the last adjustment because it follows Last In, First Out (LIFO).
+
+- Queue Enqueue: O(1), Dequeue: O(n) using list
+- Stack Push/Pop: O(1) average
+- Space Complexity: O(n)
+
+ Task 5 – Brute Force and Divide and Conquer
+Brute Force scans all transaction amounts to find the lowest and highest values. Divide and Conquer splits the data into smaller parts and combines their minimum and maximum values.
+
+- Brute Force: O(n), Space O(1)
+- Divide and Conquer: O(n), Space O(n) in our implementation
+
+ Conclusion
+This assignment helped me understand searching, sorting, hashing, stacks, queues, and Divide and Conquer. It also showed how selecting suitable algorithms and data structures helps process large datasets efficiently.
