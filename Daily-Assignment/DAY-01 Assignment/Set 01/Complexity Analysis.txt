@@ -1,0 +1,40 @@
+Set 01 – Complexity Analysis and Data Structure Rationale
+
+Task 1 – Linear Search and Binary Search
+Linear Search checks each order one by one, while Binary Search repeatedly divides the sorted data into halves. Binary Search is faster for large datasets.
+
+- Linear Search: Best O(1), Worst O(n)
+- Binary Search: Best O(1), Worst O(log n)
+- Space Complexity: O(1) for both
+
+Task 2 – Bubble Sort and Merge Sort
+Bubble Sort compares adjacent values and swaps them to arrange the orders in descending order. Merge Sort divides the data into smaller parts and merges them in sorted order. Merge Sort is more efficient for large datasets.
+
+- Bubble Sort: Average/Worst O(n²), Space O(n) in our implementation
+- Merge Sort: O(n log n), Space O(n)
+
+Task 3 – Duplicate Order Detection
+A Hash Set is used to identify duplicate orders based on customer ID, amount, and order time within the same minute. It helps avoid repeatedly checking all previous records.
+
+- Average Time Complexity: O(n)
+- Space Complexity: O(n)
+
+Task 4 – Stack and Queue
+Stack is used to undo the last order edit because it follows Last In, First Out (LIFO). Queue is used for dispatch processing because it follows First In, First Out (FIFO). Python's built-in list and deque provide simpler and more efficient implementations.
+
+- Stack Push/Pop: O(1) average
+- Custom Queue Enqueue: O(1), Dequeue: O(n)
+- Built-in Deque Enqueue/Dequeue: O(1)
+- Space Complexity: O(n)
+
+Task 5 – Greedy and Dynamic Programming
+Greedy selects the largest denomination first, but it may not always give the minimum number of coins. Dynamic Programming checks smaller combinations to find the optimal result.
+
+- Greedy: O(A × D)
+- Dynamic Programming: O(A × D)
+- Space Complexity: O(A)
+
+A = Refund amount, D = Number of denominations.
+
+Conclusion
+This assignment helped me understand searching, sorting, hashing, stacks, queues, greedy algorithms, and dynamic programming. It also showed how choosing the right algorithm and data structure improves program efficiency.
