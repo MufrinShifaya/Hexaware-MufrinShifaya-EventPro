@@ -1,0 +1,48 @@
+ Set 02
+
+ Task 1 – Binary Search Tree (BST)
+
+A Binary Search Tree is used to store and search claim IDs. Inorder traversal visits the left side, root, and right side, which displays the claim IDs in sorted order. Preorder and Postorder are used to display the tree in different orders.
+
+- Insertion: Average O(log n), Worst O(n)
+- Searching: Average O(log n), Worst O(n)
+- Tree Traversal: O(n)
+- Space Complexity: O(n)
+
+ Task 2 – Duplicate Claim Detection Using Hashing
+
+A Dictionary is used to identify duplicate claims based on policy number and incident date. Before checking, the values are converted into a common format by removing extra spaces and ignoring letter case. This helps identify duplicate claims easily.
+
+- Average Time Complexity: O(n)
+- Worst-case Time Complexity: O(n²)
+- Space Complexity: O(n)
+
+ Task 3 – BFS and DFS in Approval Graph
+
+A graph is used to represent the claim approval process. BFS finds the shortest path from registration to settlement. DFS is used to check whether the approval process contains any loops or cycles.
+
+- BFS Time Complexity: O(V + E)
+- DFS Time Complexity: O(V + E)
+- Space Complexity: O(V)
+
+V = Number of vertices, E = Number of edges.
+
+ Task 4 – Longest Consecutive Days with More Than 100 Claims
+
+A simple loop is used to find the longest continuous period where daily claims are more than 100. It counts consecutive days and stores the longest run without checking the same values again.
+
+- Time Complexity: O(n)
+- Space Complexity: O(1)
+
+ Task 5 – Merging Sorted Claim Lists Using Two Pointers
+
+Two pointers are used to compare claim IDs from the North and South office lists. The smaller value is added to the result first. This continues until all values are merged into one sorted list without using another sorting method.
+
+- Time Complexity: O(n + m)
+- Space Complexity: O(n + m)
+
+n = Number of claims in the first list, m = Number of claims in the second list.
+
+ Conclusion
+
+This assignment helped me understand how different data structures and algorithms can be used to solve insurance claim processing problems. I learned how to search and organize claim IDs, detect duplicates, find approval paths, identify consecutive days, and merge sorted data. I also understood how to check the time and space complexity of each solution.

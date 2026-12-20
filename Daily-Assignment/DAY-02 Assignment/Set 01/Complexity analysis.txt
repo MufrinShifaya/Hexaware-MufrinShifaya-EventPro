@@ -1,0 +1,52 @@
+ Set 01  
+
+ Task 1 – Binary Search Tree (BST)
+
+A Binary Search Tree is used to store product category IDs and search for a particular category. It also supports different types of traversal to display the stored values. Inorder traversal displays the values in sorted order.
+
+- Insertion: Average O(log n), Worst O(n)
+- Searching: Average O(log n), Worst O(n)
+- Tree Traversal: O(n)
+- Space Complexity: O(n)
+
+ Task 2 – Custom Hash Table and Dictionary
+
+A Hash Table is used to store and find product details using SKU values. A hash function converts each SKU into an index. If two SKUs get the same index, collision handling is used to store both values safely. Python's built-in Dictionary also provides an easy way to perform lookups.
+
+- Average Insertion and Search: O(1)
+- Worst-case Insertion and Search: O(n)
+- Space Complexity: O(n)
+
+ Task 3 – BFS, DFS and Cycle Detection
+
+A graph is used to represent the deployment dependencies between different services. BFS visits the connected services level by level, while DFS explores one path before moving to another. Cycle detection helps identify circular dependencies. Topological sorting gives a valid order for processing services when there are no cycles.
+
+- BFS Time Complexity: O(V + E)
+- DFS Time Complexity: O(V + E)
+- Cycle Detection: O(V + E)
+- Topological Sorting: O(V + E)
+- Space Complexity: O(V)
+
+V = Number of vertices, E = Number of edges.
+
+Task 4 – Sliding Window
+
+The Sliding Window technique is used to find the maximum number of requests within a continuous 180-minute period from the 24-hour request data. Instead of calculating the total again for every period, the window is moved forward by adding the new value and removing the old value.
+
+- Time Complexity: O(n)
+- Space Complexity: O(1) extra space
+
+n = Number of time intervals.
+
+  Task 5 – Two Pointer Technique
+
+Two pointers are used to find a pair of order values that matches the required target sum. One pointer starts from the beginning, and the other starts from the end of the sorted list. Based on their sum, the pointers are moved until the required pair is found.
+
+- Time Complexity: O(n)
+- Space Complexity: O(1)
+
+n = Number of elements in the sorted list.
+
+ Conclusion
+
+This assignment helped me understand different problem-solving techniques and data structures such as Binary Search Trees, Hash Tables, Graphs, Sliding Window, and Two Pointers. I learned how to use them to store data, search for values, detect dependencies, and solve problems efficiently. I also understood how to compare algorithms using time and space complexity.
