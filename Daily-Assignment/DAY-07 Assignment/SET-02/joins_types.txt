@@ -1,0 +1,28 @@
+# Join Selection Note – Bank Loan Portfolio
+
+1.INNER JOIN
+
+Used to display matching records from two tables. For example, loans with customer names and branch details.
+
+2.LEFT JOIN
+
+Used to display all records from the left table, even when matching records are unavailable. For example, all customers with their loan details.
+
+3.RIGHT JOIN
+
+Used to display all records from the right table, including records without a match in the left table.
+
+4.SELF JOIN
+
+Used to compare records within the same table. For example, identifying guarantors who are also borrowers.
+
+5.SUBQUERIES
+
+Used to retrieve data based on another query's result, such as comparing customer loan exposure with branch averages.
+
+6.EXISTS AND NOT EXISTS
+
+Used to check whether matching records exist or do not exist. For example, finding customers without recent loan repayments.
+
+CONCLUSION:
+ Different joins and subqueries help combine loan, customer, branch and repayment information for bank loan analysis.

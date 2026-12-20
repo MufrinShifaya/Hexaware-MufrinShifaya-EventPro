@@ -1,0 +1,35 @@
+ Join Types – Logistics Shipment Analysis
+
+1.INNER JOIN
+
+INNER JOIN is used to get only matching records from two tables.
+
+Example: Finding shipments along with customer names.
+
+2.LEFT JOIN
+
+LEFT JOIN returns all records from the left table, including matching records from the right table. If there is no match, it returns NULL.
+
+Example: Finding hubs that have no outbound shipments.
+
+3.FULL OUTER JOIN
+
+FULL OUTER JOIN returns all records from both tables, whether they match or not.
+
+Example: Displaying all customers and their shipment details, including customers without shipments.
+
+4.SELF JOIN
+
+SELF JOIN is used to join a table with itself.
+
+Example: Finding employees along with their supervisors.
+
+5.MULTIPLE JOIN
+
+Multiple JOIN is used to connect more than two tables to get related information.
+
+Example: Displaying shipment details with customer names, carrier names, origin hubs and destination hubs.
+
+CONCLUSION
+
+Each join is used based on the information we need. INNER JOIN gives matching records, LEFT JOIN keeps all records from the left table, FULL OUTER JOIN keeps records from both tables, and SELF JOIN connects records within the same table.
