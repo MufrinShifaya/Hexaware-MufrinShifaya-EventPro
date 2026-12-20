@@ -1,0 +1,115 @@
+Set 03
+
+Task 1 – Binary Search Tree (BST)
+
+A Binary Search Tree is used to store hub codes and search for a particular hub. It also helps to find the height of the tree.
+
+- Insertion: Average O(log n), Worst O(n)
+- Searching: Average O(log n), Worst O(n)
+- Height Calculation: O(n)
+- Space Complexity: O(n)
+
+Output:
+ 
+Hub Codes: ['HUB-D', 'HUB-B', 'HUB-F', 'HUB-A', 'HUB-C', 'HUB-E', 'HUB-G']
+Search HUB-E: True
+Height (number of levels): 3
+Height after sorted insertion: 5
+Search HUB-Z: False
+Empty Tree Height: 0
+```
+
+Task 2 – Hash Map for Parcel Tracking
+
+A Hash Map is used to store parcel tracking numbers and their hub codes. A Set is used to find duplicate scans at the same hub.
+
+- Average Insertion and Search: O(1)
+- Worst-case Insertion and Search: O(n)
+- Space Complexity: O(n)
+
+Output:
+ 
+Tracking Number Lookup: {'TRK1001': ['HUB-A', 'HUB-A', 'HUB-C'], 'TRK1002': ['HUB-B', 'HUB-B']}
+Duplicate Scans at the Same Hub: [('TRK1001', 'HUB-A'), ('TRK1002', 'HUB-B')]
+Empty Input: {} []
+No Duplicate Test: []
+```
+
+Task 3 – BFS and DFS for Hub Network
+
+A graph is used to show connections between hubs. BFS finds the shortest route, while DFS visits all reachable hubs.
+
+Algorithm Choice: BFS uses a queue to find the shortest route. DFS uses recursion to visit connected hubs.
+
+Graph Adjacency List:
+ 
+H1  : [H2, H3]
+H2  : [H4, H5]
+H3  : [H6]
+H4  : [H7]
+H5  : [H7, H8]
+H6  : [H8]
+H7  : [H9]
+H8  : [H9, H10]
+H9  : []
+H10 : []
+ 
+
+- BFS Time Complexity: O(V + E)
+- DFS Time Complexity: O(V + E)
+- Space Complexity: O(V)
+
+V = Number of vertices, E = Number of edges.
+
+Output:
+ 
+Fewest-Hop Route H1 to H9: ['H1', 'H2', 'H4', 'H7', 'H9']
+Hubs Reachable from H1 (DFS): ['H1', 'H2', 'H4', 'H7', 'H9', 'H5', 'H8', 'H10', 'H3', 'H6']
+Empty Graph: None
+Unreachable Route: None
+DFS from H9: ['H9']
+ 
+
+Task 4 – Sliding Window
+
+Sliding Window is used to find the four-hour period with the highest average parcel count. It updates the total by adding a new value and removing the old value.
+
+- Time Complexity: O(n)
+- Space Complexity: O(1)
+
+n = Number of hourly intervals.
+
+Output:
+ 
+Best 4-Hour Window: Hour 6 to Hour 9
+Total Parcels: 395
+Highest Average: 98.75
+Empty Input: None
+Smaller Input: None
+Single Window: (0, 100, 25.0)
+ 
+
+Task 5 – Two Pointer Technique
+
+Two Pointers are used to check whether a route is a palindrome. One pointer starts from the beginning and the other from the end. Both compare hub codes until they reach the middle.
+
+- Time Complexity: O(n)
+- Space Complexity: O(n)
+
+n = Length of the route.
+
+Output:
+
+ 
+Route 1: hub-A -> hub-B -> HUB-a
+Is Palindrome: True
+
+Route 2: HUB-A -> HUB-C -> HUB-B
+Is Palindrome: False
+
+Empty Route: False
+ 
+
+Conclusion
+
+This assignment helped me understand BST, Hash Maps, Graphs, BFS, DFS, Sliding Window, and Two Pointers. I learned how to store and search data, find routes, identify duplicate scans, and solve problems efficiently. I also learned about time and space complexity.
