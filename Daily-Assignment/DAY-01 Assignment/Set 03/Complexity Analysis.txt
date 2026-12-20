@@ -1,0 +1,38 @@
+ Set 03 – Complexity Analysis and Data Structure Rationale
+
+ Task 1 – Linear Search and Binary Search
+Linear Search checks records one by one. Binary Search divides the sorted data into halves to find a patient faster.
+
+- Linear Search: Best O(1), Worst O(n)
+- Binary Search: Best O(1), Worst O(log n)
+- Space: O(1) for both
+
+ Task 2 – Selection Sort and Quick Sort
+Selection Sort finds the smallest element and places it in order. Quick Sort divides the data and sorts it. Quick Sort is faster for large datasets.
+
+- Selection Sort: O(n²)
+- Quick Sort: Average O(n log n), Worst O(n²)
+- Space: O(1) for Selection Sort, O(n) for Quick Sort in our code
+
+ Task 3 – Double-Booked Appointment Detection
+A Hash Set is used to find duplicate appointments for the same patient and time. It avoids checking every record repeatedly.
+
+- Average Time: O(n)
+- Space: O(n)
+
+ Task 4 – Stack and Queue
+Queue is used to serve walk-in patients in arrival order (FIFO). Stack is used to access the last viewed patient first (LIFO).
+
+- Queue Enqueue: O(1), Dequeue: O(n)
+- Stack Push/Pop: O(1) average
+- Space: O(n)
+
+ Task 5 – Dynamic Programming and Greedy
+Dynamic Programming checks possible appointment combinations to find the maximum number. Greedy selects appointments that finish earliest. Both gave the same result in our sample.
+
+- DP: O(n²)
+- Greedy: O(n log n), including sorting
+- Space: O(n)
+
+ Conclusion
+This assignment helped me understand searching, sorting, hashing, stacks, queues, Greedy, and Dynamic Programming. I learned how choosing the right algorithm and data structure helps improve program efficiency.
