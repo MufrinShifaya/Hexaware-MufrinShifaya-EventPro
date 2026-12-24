@@ -1,0 +1,21 @@
+# Set 1 – Task 4: Trigger Pitfalls
+
+### 1. Two Risks of Using Triggers
+
+**Risk 1: Hidden Logic**
+
+Triggers run automatically whenever we perform operations like INSERT, UPDATE or DELETE. Sometimes developers may not know that a trigger is executing in the background. Because of this, finding errors and understanding the actual flow of execution can become difficult.
+
+**Risk 2: Cascading Triggers**
+
+Sometimes one trigger may update another table, which can activate another trigger. This may continue and create unexpected operations. It can also affect performance and make debugging more difficult.
+
+### 2. When Is Application Code Better?
+
+Application code is better when we need complex business logic or user interaction.
+
+For example, when a user tries to update a product price, we can validate the price in the application and display a proper error message if the entered price is below the cost price. This makes the process easier for users and developers.
+
+### Conclusion
+
+Triggers are useful for automatically maintaining audit records and enforcing database rules. However, for complex logic and user interactions, handling the process through application code is a better choice.

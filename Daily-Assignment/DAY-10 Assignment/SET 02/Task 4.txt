@@ -1,0 +1,34 @@
+# Task 4 – Nested and Recursive Triggers
+
+### 1. Nested Triggers
+
+Nested triggers happen when one trigger executes another trigger.
+
+For example, when we insert a transaction, one trigger may update an audit table. If that audit table also has a trigger, that trigger will execute as well.
+
+If too many triggers execute one after another, it can affect performance and make it difficult to find errors.
+
+### 2. Recursive Triggers
+
+Recursive triggers happen when a trigger activates itself again.
+
+For example, if an UPDATE trigger updates the same table that activated it, the trigger may execute repeatedly. This can create an unwanted loop and affect database performance.
+
+### 3. How to Prevent Trigger Loops
+
+We can prevent these problems by:
+- Avoiding unnecessary updates to the same table inside a trigger.
+- Checking whether the data has actually changed before performing an update.
+- Using `TRIGGER_NESTLEVEL()` to control how many times a trigger executes.
+- Disabling recursive triggers if they are not needed.
+
+We can disable recursive triggers using this command:
+
+SQL:
+ALTER DATABASE BankAccountGuardDB
+SET RECURSIVE_TRIGGERS OFF;
+
+
+### My Understanding
+
+From this task, I understood that triggers are useful for automatically handling database operations, but using too many triggers can create problems. So, we should use them only when needed and make sure they do not execute repeatedly or affect other operations.

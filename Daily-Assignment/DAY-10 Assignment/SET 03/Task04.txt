@@ -1,0 +1,19 @@
+**Task 4 – When to Use a Constraint or Stored Procedure Instead of a Trigger**
+
+From this task, I understood that triggers are useful when we want an action to happen automatically whenever data is inserted, updated, or deleted.
+
+**1. When is a Constraint better?**
+
+A constraint is better when we need to apply simple rules to a table, such as preventing NULL values, duplicate values, or negative amounts. It is easy to understand and maintain.
+
+**2. When is a Stored Procedure better?**
+
+A stored procedure is better when we need to perform multiple steps or validations before inserting or updating data. It gives more control over the process and makes the logic easier to manage.
+
+**3. When is a Trigger better?**
+
+A trigger is useful when an action must happen automatically whenever a table is changed. For example, in this hospital task, we used triggers to prevent admissions when the ward is full and to maintain an audit history.
+
+**My Understanding:**
+
+For simple rules, constraints are better. For controlled business operations, stored procedures are useful. When we need automatic actions whenever data changes, triggers are a good choice.
