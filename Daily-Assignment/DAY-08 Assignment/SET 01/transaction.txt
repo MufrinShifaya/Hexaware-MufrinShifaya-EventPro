@@ -1,0 +1,108 @@
+Day 8 - Set 1: Bank Funds Transfer
+MongoDB Multi-Document Transaction
+
+Database: BankFundsTransferDB
+Collection: accounts
+File purpose: Save the MongoDB transaction code for the assignment.
+
+IMPORTANT:
+MongoDB multi-document transactions require a replica set or mongos.
+The current standalone MongoDB server returned:
+"Transaction numbers are only allowed on a replica set member or mongos"
+
+Configure and start MongoDB as a single-node replica set before running this script.
+
+------------------------------------------------------------
+1. Select the database and insert sample accounts
+------------------------------------------------------------
+
+use BankFundsTransferDB
+
+db.accounts.insertMany([
+    {
+        accountId: 101,
+        accountHolder: "Arun",
+        balance: 5000,
+        status: "ACTIVE"
+    },
+    {
+        accountId: 102,
+        accountHolder: "Priya",
+        balance: 2000,
+        status: "ACTIVE"
+    },
+    {
+        accountId: 103,
+        accountHolder: "Rahul",
+        balance: 3000,
+        status: "INACTIVE"
+    }
+]);
+
+// Check the account records
+db.accounts.find();
+
+
+------------------------------------------------------------
+2. Bank funds transfer transaction
+------------------------------------------------------------
+
+const session = db.getMongo().startSession();
+const bankDB = session.getDatabase("BankFundsTransferDB");
+
+try {
+    session.startTransaction();
+
+    const sender = bankDB.accounts.findOne({ accountId: 101 });
+    const receiver = bankDB.accounts.findOne({ accountId: 102 });
+
+    if (!sender || !receiver) {
+        throw new Error("Account not found.");
+    }
+
+    if (sender.status !== "ACTIVE" || receiver.status !== "ACTIVE") {
+        throw new Error("Account is inactive.");
+    }
+
+    if (sender.balance < 1000) {
+        throw new Error("Insufficient balance.");
+    }
+
+    bankDB.accounts.updateOne(
+        { accountId: 101 },
+        { $inc: { balance: -1000 } }
+    );
+
+    bankDB.accounts.updateOne(
+        { accountId: 102 },
+        { $inc: { balance: 1000 } }
+    );
+
+    session.commitTransaction();
+    print("Fund transfer completed successfully.");
+}
+catch (error) {
+    session.abortTransaction();
+    print("Transaction failed: " + error.message);
+}
+finally {
+    session.endSession();
+}
+
+
+------------------------------------------------------------
+3. Verify account balances
+------------------------------------------------------------
+
+use BankFundsTransferDB
+
+db.accounts.find(
+    { accountId: { $in: [101, 102] } },
+    { _id: 0, accountId: 1, accountHolder: 1, balance: 1, status: 1 }
+);
+
+Expected balances after a successful transfer:
+Arun  - 4000
+Priya - 3000
+
+The total balance remains 7000.

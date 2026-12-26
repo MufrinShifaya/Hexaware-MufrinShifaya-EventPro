@@ -1,0 +1,25 @@
+Day 10 - Set 1: Retail Price Change Audit
+MongoDB Change Stream Query
+
+use RetailPriceDB
+
+// Watch for price changes in the products collection
+const changeStream = db.products.watch([
+    {
+        $match: {
+            operationType: "update",
+            "updateDescription.updatedFields.price": { $exists: true }
+        }
+    }
+]);
+
+// Print the product details whenever its price changes
+while (changeStream.hasNext()) {
+    const change = changeStream.next();
+
+    print("Product price changed");
+    printjson({
+        productId: change.documentKey._id,
+        newPrice: change.updateDescription.updatedFields.price
+    });
+}

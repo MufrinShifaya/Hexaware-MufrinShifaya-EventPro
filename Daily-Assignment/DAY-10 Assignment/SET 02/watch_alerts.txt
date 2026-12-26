@@ -1,0 +1,21 @@
+Day 10 - Set 2: Bank Account Balance Guard
+MongoDB Change Stream Query
+
+use BankDB
+
+// Watch for new documents added to the fraud_alerts collection
+const changeStream = db.fraud_alerts.watch([
+    {
+        $match: {
+            operationType: "insert"
+        }
+    }
+]);
+
+// Print the alert whenever a new fraud alert is inserted
+while (changeStream.hasNext()) {
+    const change = changeStream.next();
+
+    print("New fraud alert received");
+    printjson(change.fullDocument);
+}

@@ -1,0 +1,40 @@
+Day 8 - Set 3: Retail Inventory Reservation
+MongoDB Query
+
+use RetailInventoryDB
+
+// Insert sample product stock
+db.products.insertMany([
+    {
+        productId: 101,
+        productName: "Laptop",
+        stock: 10,
+        price: 50000
+    },
+    {
+        productId: 102,
+        productName: "Mobile",
+        stock: 15,
+        price: 20000
+    },
+    {
+        productId: 103,
+        productName: "Headphones",
+        stock: 5,
+        price: 2000
+    }
+]);
+
+// Check the available stock
+db.products.find();
+
+// Reduce the stock by 2 laptops
+db.products.updateOne(
+    { productId: 101 },
+    { $inc: { stock: -2 } }
+);
+
+// Check the updated laptop stock
+db.products.find(
+    { productId: 101 }
+);

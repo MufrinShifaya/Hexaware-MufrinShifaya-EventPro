@@ -1,0 +1,25 @@
+Day 10 - Set 3: Hospital Bed Capacity Control
+MongoDB Change Stream Query
+
+use HospitalDB
+
+// Watch for new critical alerts in the ward_alerts collection
+const changeStream = db.ward_alerts.watch([
+    {
+        $match: {
+            operationType: "insert",
+            "fullDocument.severity": "critical"
+        }
+    }
+]);
+
+// Print the ward name and time for every new critical alert
+while (changeStream.hasNext()) {
+    const change = changeStream.next();
+
+    print("New critical ward alert");
+    print("Ward: " + change.fullDocument.ward);
+    print("Time: " + change.fullDocument.time);
+}
+
+

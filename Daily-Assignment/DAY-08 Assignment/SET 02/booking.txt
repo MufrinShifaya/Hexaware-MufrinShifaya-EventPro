@@ -1,0 +1,100 @@
+Day 8 - Set 2: Airline Seat Booking
+MongoDB Query
+
+use AirlineBookingDB
+
+// Insert sample seats
+db.seats.insertMany([
+    {
+        seatId: 101,
+        flightId: 1,
+        seatNumber: "A1",
+        seatStatus: "Available"
+    },
+    {
+        seatId: 102,
+        flightId: 1,
+        seatNumber: "A2",
+        seatStatus: "Available"
+    },
+    {
+        seatId: 201,
+        flightId: 2,
+        seatNumber: "B1",
+        seatStatus: "Available"
+    }
+]);
+
+// Insert a sample booking
+db.bookings.insertOne({
+    bookingId: 1001,
+    flightId: 1,
+    seatId: 999,
+    passengerId: 1,
+    passengerName: "Arun",
+    fare: 5000,
+    bookingDate: new Date()
+});
+
+// Check the seat and booking details
+db.seats.find();
+db.bookings.find();
+
+
+// Book seat A1 for Priya using a transaction
+const session = db.getMongo().startSession();
+const airlineDB = session.getDatabase("AirlineBookingDB");
+
+try {
+    session.startTransaction();
+
+    const seat = airlineDB.seats.findOne({
+        seatId: 101,
+        flightId: 1,
+        seatStatus: "Available"
+    });
+
+    if (seat == null) {
+        throw new Error("Seat is not available.");
+    }
+
+    const result = airlineDB.seats.updateOne(
+        {
+            seatId: 101,
+            flightId: 1,
+            seatStatus: "Available"
+        },
+        {
+            $set: { seatStatus: "Booked" }
+        }
+    );
+
+    if (result.modifiedCount != 1) {
+        throw new Error("Seat could not be booked.");
+    }
+
+    airlineDB.bookings.insertOne({
+        bookingId: 1002,
+        flightId: 1,
+        seatId: 101,
+        passengerId: 2,
+        passengerName: "Priya",
+        fare: 5000,
+        bookingDate: new Date()
+    });
+
+    session.commitTransaction();
+    print("Seat booked successfully.");
+}
+catch (error) {
+    session.abortTransaction();
+    print("Booking failed: " + error.message);
+}
+finally {
+    session.endSession();
+}
+
+
+// Check the updated seat and booking
+db.seats.find({ seatId: 101 });
+db.bookings.find({ bookingId: 1002 });
